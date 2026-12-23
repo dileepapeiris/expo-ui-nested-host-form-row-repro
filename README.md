@@ -99,3 +99,24 @@ python3 scripts/measure-switches.py frames 720 1048 400
 
 The logs in `media/` were measured on the original recordings (1398 x 2034 on the iPhone Duo, 1320 x 2868 on the
 iPhone 17 Pro Max). The recordings in `media/` are scaled down to 720 px wide.
+
+## Notes
+
+- The issue was reported on an iPhone 18 Pro with iOS 27.2. On this Mac, the iOS 27.1 runtime only runs the iPhone
+  Duo, so that is the iOS 27 device here. Its screen is smaller, which is why this app shows 4 estates on it and 8 on
+  the iPhone 17 Pro Max.
+- In the reporter's app on the iPhone Duo, only the first two switch rows come into view, and the nested toggle stops
+  right at the bottom edge, so its slide is shorter there than in this app.
+- Not tested: a device, iOS 27.2, a flick instead of the button, and the change suggested in the issue.
+
+## Likely cause
+
+From the issue: a `matchContents` host learns its size only once SwiftUI has rendered it in a window. A `Form` row
+that is created while the sheet animates is first laid out around a 0 x 0 host. When the host then reports its size
+through `setStyleSize`, that change is made inside the sheet's animation, so the row's platform view animates from
+an empty frame to its real one. That is the slide, and the switch rendering for the first time in that animation is
+the growing handle. The fixed-size host is right from the start, so it does neither.
+
+## Workaround
+
+Give the nested `Host` a fixed size in `style`, as the Drying oven row does.

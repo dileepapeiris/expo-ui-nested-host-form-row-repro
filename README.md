@@ -34,3 +34,37 @@ npx expo run:ios --configuration Release
 
 The number of estates depends on the screen height, so the switches stay hidden at half height on both a small and a
 tall phone.
+
+## What the app shows
+
+The last section has four rows, each with a switch that is on. Only the second one shows the bug:
+
+| Row | What holds the switch |
+| --- | --- |
+| Withering fans | `Toggle` right in the row |
+| **Rolling room** | `RNHostView matchContents` › `View` › **`Host matchContents`** › `Toggle` |
+| Drying oven | `RNHostView matchContents` › `View` › `Host` with `{ width: 61, height: 28 }` › `Toggle` |
+| Sorting belt | `RNHostView matchContents` › `View` › React Native `Switch` |
+
+## Results
+
+Each run starts from a fresh launch, and the screen is recorded with `xcrun simctl io recordVideo`. The position of
+every switch is measured in every frame (see [How it was measured](#how-it-was-measured)).
+
+| App | iOS 27.1 (iPhone Duo) | iOS 26.5 (iPhone 17 Pro Max) |
+| --- | --- | --- |
+| This app | **3 of 3**: Rolling room enters 98 to 120 px right of its place, cut off at the row's edge, and slides left over about 20 frames. Its handle is missing for the first frames. | 0 of 3: every switch is in place in every frame |
+| The reporter's app, unchanged | **3 of 3**: the nested toggle enters 18 to 22 px right of its place and slides left over about 12 frames | 0 of 3 |
+
+In every run the other three switches keep the same column in every frame. On iOS 27.1, run 1 of this app:
+
+| Frame | Withering fans | Rolling room | Drying oven |
+| --- | --- | --- | --- |
+| 17 | x 904 | x 1022, 124 px wide (cut off) | not in view |
+| 20 | x 904 | x 976, 168 px wide (cut off) | x 904 |
+| 24 | x 904 | x 942 | x 904 |
+| 28 | x 904 | x 918 | x 904 |
+| 38 and later | x 904 | x 904 | x 904 |
+
+The width of the handle inside Rolling room is 0 px in frames 17 and 18, then 39 px, about 100 px, and 109 px from
+frame 21, the same as the other switches.

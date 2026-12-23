@@ -1,0 +1,12 @@
+Date: 12/23/26
+Simulators: iPhone Duo, iOS 27.1 (24A94425); iPhone 17 Pro Max, iOS 26.5 (23F77)
+Xcode: 27.3
+macOS: 27.2
+Node: v26.13.1
+Build: Release, arm64 simulator, xcodebuild
+expo: 58.1.5
+@expo/ui: 58.2.1
+expo-modules-core: 58.2.4
+react-native: 0.88.2
+react: 19.3.0
+Recording: xcrun simctl io recordVideo --codec=h264 (iPhone Duo with --display=1, the cover display)

@@ -27,7 +27,7 @@ import {
 } from '@expo/ui/swift-ui/modifiers';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
-import { StyleSheet, Switch, Text as RNText, View } from 'react-native';
+import { StyleSheet, Switch, Text as RNText, useWindowDimensions, View } from 'react-native';
 
 const TEA = '#1F5C3F';
 const LEAF = '#3E8E5E';
@@ -36,11 +36,23 @@ const CARD = '#FFFBF1';
 const COPPER = '#B5651D';
 const INK = '#2B2118';
 
-const ESTATES = ['Pedro, Nuwara Eliya', 'Labookellie, Ramboda', 'Glenloch, Katukithula', 'Dambatenne, Haputale'];
+const ESTATES = [
+  'Pedro, Nuwara Eliya',
+  'Labookellie, Ramboda',
+  'Glenloch, Katukithula',
+  'Dambatenne, Haputale',
+  'Bogawantalawa, Dimbula',
+  'Loolecondera, Deltota',
+  'Kenmare, Agarapatana',
+  'Uva Highlands, Passara',
+];
 
 export default function App() {
   const [open, setOpen] = useState(false);
   const [detent, setDetent] = useState<PresentationDetent>('medium');
+  const { height } = useWindowDimensions();
+  // Enough estates to keep the switches below the half-height sheet.
+  const estates = ESTATES.slice(0, Math.max(4, Math.round((height - 400) / 70)));
 
   return (
     <View style={styles.screen}>
@@ -90,7 +102,7 @@ export default function App() {
                   onPress={() => setDetent('large')}
                   modifiers={[listRowBackground(CARD), foregroundStyle(COPPER)]}
                 />
-                {ESTATES.map((estate) => (
+                {estates.map((estate) => (
                   <Text key={estate} modifiers={[listRowBackground(CARD), foregroundStyle(INK)]}>
                     {estate}
                   </Text>

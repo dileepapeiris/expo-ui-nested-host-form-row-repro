@@ -108,6 +108,15 @@ export default function App() {
                     </View>
                   </RNHostView>
                 </Row>
+                <Row title="Drying oven">
+                  <RNHostView matchContents>
+                    <View>
+                      <Host style={styles.toggle}>
+                        <Toggle isOn modifiers={[labelsHidden()]} />
+                      </Host>
+                    </View>
+                  </RNHostView>
+                </Row>
               </Section>
             </Form>
           </Group>
@@ -163,4 +172,5 @@ const styles = StyleSheet.create({
   cardTitle: { color: '#E4C590', fontSize: 16, fontWeight: '700' },
   cardBody: { color: CREAM, fontSize: 15, lineHeight: 21, marginTop: 6 },
   host: { alignSelf: 'center', marginTop: 28 },
+  toggle: { width: 61, height: 28 },
 });

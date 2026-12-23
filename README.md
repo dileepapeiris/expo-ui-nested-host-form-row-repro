@@ -98,19 +98,22 @@ Each preview runs from **Open the estate log** to the end of the grow animation.
 | 2 | [<img src="media/ios27-run-2.gif" width="240" alt="iOS 27.1, run 2">](media/ios27-run-2.mp4) | [<img src="media/ios26-run-2.gif" width="190" alt="iOS 26.5, run 2">](media/ios26-run-2.mp4) |
 | 3 | [<img src="media/ios27-run-3.gif" width="240" alt="iOS 27.1, run 3">](media/ios27-run-3.mp4) | [<img src="media/ios26-run-3.gif" width="190" alt="iOS 26.5, run 3">](media/ios26-run-3.mp4) |
 
-### All files
+### Screenshots
 
-| File | What it shows |
+| Step | iOS 27.1 (iPhone Duo) | iOS 26.5 (iPhone 17 Pro Max) |
+| :---: | :---: | :---: |
+| Home | <img src="media/01-home-ios27.png" width="240" alt="Home on iOS 27.1"> | <img src="media/01-home-ios26.png" width="190" alt="Home on iOS 26.5"> |
+| Half-height sheet | <img src="media/02-half-sheet-ios27.png" width="240" alt="Half-height sheet on iOS 27.1"> | <img src="media/02-half-sheet-ios26.png" width="190" alt="Half-height sheet on iOS 26.5"> |
+| During the grow | <img src="media/04-mid-animation-ios27.png" width="240" alt="During the grow on iOS 27.1"> | <img src="media/04-mid-animation-ios26.png" width="190" alt="During the grow on iOS 26.5"> |
+| Grown sheet | <img src="media/03-grown-ios27.png" width="240" alt="Grown sheet on iOS 27.1"> | <img src="media/03-grown-ios26.png" width="190" alt="Grown sheet on iOS 26.5"> |
+
+### Logs
+
+| File | What it has |
 | --- | --- |
-| [side-by-side.png](media/side-by-side.png) | The same moment on iOS 27.1 and iOS 26.5 |
-| [comparison-slowed-5x.mp4](media/comparison-slowed-5x.mp4) / [.gif](media/comparison-slowed-5x.gif) | The grow animation on both, 5 times slower |
-| [frames-ios27.png](media/frames-ios27.png) | Frames 16 to 25 on iOS 27.1: Rolling room sticks out to the right, then slides in |
-| [frames-ios26.png](media/frames-ios26.png) | Frames 20 to 29 on iOS 26.5: every switch is in place |
-| [ios27-run-1.mp4](media/ios27-run-1.mp4), [2](media/ios27-run-2.mp4), [3](media/ios27-run-3.mp4) | Full runs on iOS 27.1 |
-| [ios26-run-1.mp4](media/ios26-run-1.mp4), [2](media/ios26-run-2.mp4), [3](media/ios26-run-3.mp4) | Full runs on iOS 26.5 |
-| [01-home](media/01-home-ios27.png), [02-half-sheet](media/02-half-sheet-ios27.png), [03-grown](media/03-grown-ios27.png), [04-mid-animation](media/04-mid-animation-ios27.png) | Screenshots on iOS 27.1, with `-ios26` versions for iOS 26.5 |
-| [measurements-ios27.txt](media/measurements-ios27.txt), [measurements-ios26.txt](media/measurements-ios26.txt) | Switch positions in every frame of every run of this app |
-| [measurements-reporter-app.txt](media/measurements-reporter-app.txt) | The same for the reporter's app |
+| [measurements-ios27.txt](media/measurements-ios27.txt) | Switch positions in every frame of the 3 runs of this app on iOS 27.1 |
+| [measurements-ios26.txt](media/measurements-ios26.txt) | The same on iOS 26.5 |
+| [measurements-reporter-app.txt](media/measurements-reporter-app.txt) | The same for the reporter's app, on both versions |
 | [environment.txt](media/environment.txt) | Versions of the tools and packages |
 
 ## How it was measured

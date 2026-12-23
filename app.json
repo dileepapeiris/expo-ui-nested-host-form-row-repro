@@ -1,22 +1,24 @@
 {
   "expo": {
-    "name": "expo-ui-nested-host-form-row-repro",
+    "name": "Tea Estate Log",
     "slug": "expo-ui-nested-host-form-row-repro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dileepapeiris.teaestatelog"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1F5C3F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.dileepapeiris.teaestatelog"
     },
     "web": {
       "favicon": "./assets/favicon.png"

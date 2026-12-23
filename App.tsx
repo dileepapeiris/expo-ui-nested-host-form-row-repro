@@ -10,6 +10,7 @@ import {
   Spacer,
   Text,
   Toggle,
+  VStack,
 } from '@expo/ui/swift-ui';
 import {
   background,
@@ -96,10 +97,10 @@ export default function App() {
                 ))}
               </Section>
               <Section title="Factory switches">
-                <Row title="Withering fans">
+                <Row title="Withering fans" variant="Toggle, no nested Host">
                   <Toggle isOn modifiers={[labelsHidden()]} />
                 </Row>
-                <Row title="Rolling room">
+                <Row title="Rolling room" variant="Nested Host, matchContents">
                   <RNHostView matchContents>
                     <View>
                       <Host matchContents>
@@ -108,7 +109,7 @@ export default function App() {
                     </View>
                   </RNHostView>
                 </Row>
-                <Row title="Drying oven">
+                <Row title="Drying oven" variant="Nested Host, fixed size">
                   <RNHostView matchContents>
                     <View>
                       <Host style={styles.toggle}>
@@ -117,7 +118,7 @@ export default function App() {
                     </View>
                   </RNHostView>
                 </Row>
-                <Row title="Sorting belt">
+                <Row title="Sorting belt" variant="React Native Switch">
                   <RNHostView matchContents>
                     <View>
                       <Switch value trackColor={{ true: LEAF }} />
@@ -134,10 +135,13 @@ export default function App() {
   );
 }
 
-function Row({ title, children }: { title: string; children: ReactNode }) {
+function Row({ title, variant, children }: { title: string; variant: string; children: ReactNode }) {
   return (
     <HStack modifiers={[listRowBackground(CARD)]}>
-      <Text modifiers={[foregroundStyle(INK), font({ weight: 'semibold' })]}>{title}</Text>
+      <VStack alignment="leading" spacing={2}>
+        <Text modifiers={[foregroundStyle(INK), font({ weight: 'semibold' })]}>{title}</Text>
+        <Text modifiers={[foregroundStyle(TEA), font({ textStyle: 'caption' })]}>{variant}</Text>
+      </VStack>
       <Spacer />
       {children}
     </HStack>

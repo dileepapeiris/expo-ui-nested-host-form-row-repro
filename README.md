@@ -71,6 +71,25 @@ frame 21, the same as the other switches.
 
 ## Media
 
+### The grow animation, 5 times slower
+
+iOS 27.1 on the left, iOS 26.5 on the right ([mp4](media/comparison-slowed-5x.mp4)):
+
+![The grow animation on iOS 27.1 and iOS 26.5, 5 times slower](media/comparison-slowed-5x.gif)
+
+### Frame by frame
+
+Frames 16 to 25 on iOS 27.1. Rolling room, the second switch, sticks out past the right edge of its row, then slides
+in:
+
+![Frames 16 to 25 on iOS 27.1](media/frames-ios27.png)
+
+Frames 20 to 29 on iOS 26.5. Every switch is in place:
+
+![Frames 20 to 29 on iOS 26.5](media/frames-ios26.png)
+
+### All files
+
 | File | What it shows |
 | --- | --- |
 | [side-by-side.png](media/side-by-side.png) | The same moment on iOS 27.1 and iOS 26.5 |
@@ -83,8 +102,6 @@ frame 21, the same as the other switches.
 | [measurements-ios27.txt](media/measurements-ios27.txt), [measurements-ios26.txt](media/measurements-ios26.txt) | Switch positions in every frame of every run of this app |
 | [measurements-reporter-app.txt](media/measurements-reporter-app.txt) | The same for the reporter's app |
 | [environment.txt](media/environment.txt) | Versions of the tools and packages |
-
-![The grow animation, 5 times slower](media/comparison-slowed-5x.gif)
 
 ## How it was measured
 

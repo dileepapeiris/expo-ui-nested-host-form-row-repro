@@ -68,3 +68,34 @@ In every run the other three switches keep the same column in every frame. On iO
 
 The width of the handle inside Rolling room is 0 px in frames 17 and 18, then 39 px, about 100 px, and 109 px from
 frame 21, the same as the other switches.
+
+## Media
+
+| File | What it shows |
+| --- | --- |
+| [side-by-side.png](media/side-by-side.png) | The same moment on iOS 27.1 and iOS 26.5 |
+| [comparison-slowed-5x.mp4](media/comparison-slowed-5x.mp4) / [.gif](media/comparison-slowed-5x.gif) | The grow animation on both, 5 times slower |
+| [frames-ios27.png](media/frames-ios27.png) | Frames 16 to 25 on iOS 27.1: Rolling room sticks out to the right, then slides in |
+| [frames-ios26.png](media/frames-ios26.png) | Frames 20 to 29 on iOS 26.5: every switch is in place |
+| [ios27-run-1.mp4](media/ios27-run-1.mp4), [2](media/ios27-run-2.mp4), [3](media/ios27-run-3.mp4) | Full runs on iOS 27.1 |
+| [ios26-run-1.mp4](media/ios26-run-1.mp4), [2](media/ios26-run-2.mp4), [3](media/ios26-run-3.mp4) | Full runs on iOS 26.5 |
+| [01-home](media/01-home-ios27.png), [02-half-sheet](media/02-half-sheet-ios27.png), [03-grown](media/03-grown-ios27.png), [04-mid-animation](media/04-mid-animation-ios27.png) | Screenshots on iOS 27.1, with `-ios26` versions for iOS 26.5 |
+| [measurements-ios27.txt](media/measurements-ios27.txt), [measurements-ios26.txt](media/measurements-ios26.txt) | Switch positions in every frame of every run of this app |
+| [measurements-reporter-app.txt](media/measurements-reporter-app.txt) | The same for the reporter's app |
+| [environment.txt](media/environment.txt) | Versions of the tools and packages |
+
+![The grow animation, 5 times slower](media/comparison-slowed-5x.gif)
+
+## How it was measured
+
+[`scripts/measure-switches.py`](scripts/measure-switches.py) finds every green switch track in each frame and prints
+its rows, columns and width. A switch drawn in place keeps the same columns from frame to frame while the sheet
+moves it up.
+
+```sh
+ffmpeg -i media/ios27-run-1.mp4 -vf "select='gte(t,4.5)'" -fps_mode passthrough frames/%03d.png
+python3 scripts/measure-switches.py frames 720 1048 400
+```
+
+The logs in `media/` were measured on the original recordings (1398 x 2034 on the iPhone Duo, 1320 x 2868 on the
+iPhone 17 Pro Max). The recordings in `media/` are scaled down to 720 px wide.

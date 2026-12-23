@@ -26,7 +26,7 @@ import {
 } from '@expo/ui/swift-ui/modifiers';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
-import { StyleSheet, Text as RNText, View } from 'react-native';
+import { StyleSheet, Switch, Text as RNText, View } from 'react-native';
 
 const TEA = '#1F5C3F';
 const LEAF = '#3E8E5E';
@@ -114,6 +114,13 @@ export default function App() {
                       <Host style={styles.toggle}>
                         <Toggle isOn modifiers={[labelsHidden()]} />
                       </Host>
+                    </View>
+                  </RNHostView>
+                </Row>
+                <Row title="Sorting belt">
+                  <RNHostView matchContents>
+                    <View>
+                      <Switch value trackColor={{ true: LEAF }} />
                     </View>
                   </RNHostView>
                 </Row>

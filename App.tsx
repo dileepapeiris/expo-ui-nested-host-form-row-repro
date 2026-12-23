@@ -22,6 +22,13 @@ export default function App() {
         <RNText style={styles.subtitle}>Uva · Nuwara Eliya · Dimbula</RNText>
       </View>
 
+      <View style={styles.card}>
+        <RNText style={styles.cardTitle}>Factory switches</RNText>
+        <RNText style={styles.cardBody}>
+          Open the log at half height, then tap Grow sheet. Watch the second switch as the last section slides into
+          view.
+        </RNText>
+      </View>
       <StatusBar style="light" />
     </View>
   );
@@ -50,4 +57,15 @@ const styles = StyleSheet.create({
   kicker: { color: '#E4C590', fontSize: 12, fontWeight: '700', letterSpacing: 3 },
   title: { color: CREAM, fontSize: 34, fontWeight: '800', marginTop: 6 },
   subtitle: { color: '#BFD8C4', fontSize: 15, marginTop: 6 },
+  card: {
+    marginHorizontal: 24,
+    marginTop: 28,
+    padding: 18,
+    borderRadius: 18,
+    backgroundColor: 'rgba(245, 238, 220, 0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(228, 197, 144, 0.45)',
+  },
+  cardTitle: { color: '#E4C590', fontSize: 16, fontWeight: '700' },
+  cardBody: { color: CREAM, fontSize: 15, lineHeight: 21, marginTop: 6 },
 });

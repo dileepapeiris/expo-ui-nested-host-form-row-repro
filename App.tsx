@@ -4,14 +4,19 @@ import {
   Form,
   Group,
   Host,
+  HStack,
   Section,
+  Spacer,
   Text,
+  Toggle,
 } from '@expo/ui/swift-ui';
 import {
   background,
   buttonStyle,
   controlSize,
+  font,
   foregroundStyle,
+  labelsHidden,
   listRowBackground,
   presentationDetents,
   scrollContentBackground,
@@ -19,7 +24,7 @@ import {
   type PresentationDetent,
 } from '@expo/ui/swift-ui/modifiers';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, Text as RNText, View } from 'react-native';
 
 const TEA = '#1F5C3F';
@@ -89,12 +94,27 @@ export default function App() {
                   </Text>
                 ))}
               </Section>
+              <Section title="Factory switches">
+                <Row title="Withering fans">
+                  <Toggle isOn modifiers={[labelsHidden()]} />
+                </Row>
+              </Section>
             </Form>
           </Group>
         </BottomSheet>
       </Host>
       <StatusBar style="light" />
     </View>
+  );
+}
+
+function Row({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <HStack modifiers={[listRowBackground(CARD)]}>
+      <Text modifiers={[foregroundStyle(INK), font({ weight: 'semibold' })]}>{title}</Text>
+      <Spacer />
+      {children}
+    </HStack>
   );
 }
 

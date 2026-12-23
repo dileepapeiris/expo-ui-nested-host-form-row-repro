@@ -88,6 +88,16 @@ Frames 20 to 29 on iOS 26.5. Every switch is in place:
 
 ![Frames 20 to 29 on iOS 26.5](media/frames-ios26.png)
 
+### Recordings
+
+Each preview runs from **Open the estate log** to the end of the grow animation. Tap a preview for the full recording.
+
+| Run | iOS 27.1 (iPhone Duo) | iOS 26.5 (iPhone 17 Pro Max) |
+| :---: | :---: | :---: |
+| 1 | [<img src="media/ios27-run-1.gif" width="240" alt="iOS 27.1, run 1">](media/ios27-run-1.mp4) | [<img src="media/ios26-run-1.gif" width="190" alt="iOS 26.5, run 1">](media/ios26-run-1.mp4) |
+| 2 | [<img src="media/ios27-run-2.gif" width="240" alt="iOS 27.1, run 2">](media/ios27-run-2.mp4) | [<img src="media/ios26-run-2.gif" width="190" alt="iOS 26.5, run 2">](media/ios26-run-2.mp4) |
+| 3 | [<img src="media/ios27-run-3.gif" width="240" alt="iOS 27.1, run 3">](media/ios27-run-3.mp4) | [<img src="media/ios26-run-3.gif" width="190" alt="iOS 26.5, run 3">](media/ios26-run-3.mp4) |
+
 ### All files
 
 | File | What it shows |

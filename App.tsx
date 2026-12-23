@@ -1,10 +1,40 @@
+import {
+  BottomSheet,
+  Button,
+  Form,
+  Group,
+  Host,
+  Section,
+  Text,
+} from '@expo/ui/swift-ui';
+import {
+  background,
+  buttonStyle,
+  controlSize,
+  foregroundStyle,
+  listRowBackground,
+  presentationDetents,
+  scrollContentBackground,
+  tint,
+  type PresentationDetent,
+} from '@expo/ui/swift-ui/modifiers';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { StyleSheet, Text as RNText, View } from 'react-native';
 
 const TEA = '#1F5C3F';
+const LEAF = '#3E8E5E';
 const CREAM = '#F5EEDC';
+const CARD = '#FFFBF1';
+const COPPER = '#B5651D';
+const INK = '#2B2118';
+
+const ESTATES = ['Pedro, Nuwara Eliya', 'Labookellie, Ramboda', 'Glenloch, Katukithula', 'Dambatenne, Haputale'];
 
 export default function App() {
+  const [open, setOpen] = useState(false);
+  const [detent, setDetent] = useState<PresentationDetent>('medium');
+
   return (
     <View style={styles.screen}>
       <View style={styles.hills}>
@@ -29,6 +59,40 @@ export default function App() {
           view.
         </RNText>
       </View>
+
+      <Host matchContents style={styles.host}>
+        <BottomSheet
+          isPresented={open}
+          onIsPresentedChange={setOpen}
+          onDismiss={() => setDetent('medium')}
+          anchor={
+            <Button
+              label="Open the estate log"
+              onPress={() => setOpen(true)}
+              modifiers={[buttonStyle('borderedProminent'), controlSize('large'), tint(COPPER)]}
+            />
+          }>
+          <Group
+            modifiers={[
+              presentationDetents(['medium', 'large'], { selection: detent, onSelectionChange: setDetent }),
+            ]}>
+            <Form modifiers={[scrollContentBackground('hidden'), background(CREAM), tint(LEAF)]}>
+              <Section title="Estates on the morning round">
+                <Button
+                  label="Grow sheet"
+                  onPress={() => setDetent('large')}
+                  modifiers={[listRowBackground(CARD), foregroundStyle(COPPER)]}
+                />
+                {ESTATES.map((estate) => (
+                  <Text key={estate} modifiers={[listRowBackground(CARD), foregroundStyle(INK)]}>
+                    {estate}
+                  </Text>
+                ))}
+              </Section>
+            </Form>
+          </Group>
+        </BottomSheet>
+      </Host>
       <StatusBar style="light" />
     </View>
   );
@@ -68,4 +132,5 @@ const styles = StyleSheet.create({
   },
   cardTitle: { color: '#E4C590', fontSize: 16, fontWeight: '700' },
   cardBody: { color: CREAM, fontSize: 15, lineHeight: 21, marginTop: 6 },
+  host: { alignSelf: 'center', marginTop: 28 },
 });

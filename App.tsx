@@ -7,6 +7,10 @@ const CREAM = '#F5EEDC';
 export default function App() {
   return (
     <View style={styles.screen}>
+      <View style={styles.hills}>
+        <View style={[styles.hill, styles.hillBack]} />
+        <View style={[styles.hill, styles.hillFront]} />
+      </View>
       <View style={styles.header}>
         <View style={styles.emblem}>
           <View style={[styles.leaf, styles.leafLeft]} />
@@ -25,6 +29,10 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: TEA },
+  hills: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 320, overflow: 'hidden' },
+  hill: { position: 'absolute', width: 640, height: 640, borderRadius: 320 },
+  hillBack: { left: -260, top: 40, backgroundColor: '#2A6B4A' },
+  hillFront: { right: -300, top: 120, backgroundColor: '#327A55' },
   header: { alignItems: 'center', paddingTop: 96, paddingHorizontal: 24 },
   emblem: { width: 72, height: 72, marginBottom: 16, alignItems: 'center', justifyContent: 'flex-end' },
   leaf: {

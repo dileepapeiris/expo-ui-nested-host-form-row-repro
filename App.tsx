@@ -5,6 +5,7 @@ import {
   Group,
   Host,
   HStack,
+  RNHostView,
   Section,
   Spacer,
   Text,
@@ -97,6 +98,15 @@ export default function App() {
               <Section title="Factory switches">
                 <Row title="Withering fans">
                   <Toggle isOn modifiers={[labelsHidden()]} />
+                </Row>
+                <Row title="Rolling room">
+                  <RNHostView matchContents>
+                    <View>
+                      <Host matchContents>
+                        <Toggle isOn modifiers={[labelsHidden()]} />
+                      </Host>
+                    </View>
+                  </RNHostView>
                 </Row>
               </Section>
             </Form>
